@@ -2000,6 +2000,19 @@
     }
 
     renderUI();
+    // Disable Right-Click context menu & common DevTools / View-Source shortcuts
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      const k = (e.key || '').toLowerCase();
+      if (
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k)) ||
+        ((e.ctrlKey || e.metaKey) && ['u', 's'].includes(k))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
   </script>
 </body>
 </html>
